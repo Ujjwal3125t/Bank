@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="National Digital Bank of India — Secure, Modern Banking Management System">
+  <title>NDBI — National Digital Bank of India</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">NB</div>
+        <div class="logo-text">
+          <h1>National Digital Bank of India</h1>
+          <span>Secure &bull; Reliable &bull; Modern Banking</span>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-badge">
+          <span class="dot"></span>
+          System Online
+        </div>
+        <div class="stat-badge" id="accountCountBadge">
+          Accounts: 0
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════ NAVIGATION TABS ═══════════ -->
+  <div class="nav-container">
+    <nav class="nav-tabs" id="mainNav">
+      <button class="nav-tab active" data-tab="create" id="nav-create">
+        <span class="tab-icon">🏦</span> Create Account
+      </button>
+      <button class="nav-tab" data-tab="deposit" id="nav-deposit">
+        <span class="tab-icon">💰</span> Deposit
+      </button>
+      <button class="nav-tab" data-tab="withdraw" id="nav-withdraw">
+        <span class="tab-icon">💸</span> Withdraw
+      </button>
+      <button class="nav-tab" data-tab="balance" id="nav-balance">
+        <span class="tab-icon">📊</span> Balance
+      </button>
+      <button class="nav-tab" data-tab="statement" id="nav-statement">
+        <span class="tab-icon">📄</span> Statement
+      </button>
+      <button class="nav-tab" data-tab="interest" id="nav-interest">
+        <span class="tab-icon">📈</span> Interest
+      </button>
+      <button class="nav-tab" data-tab="info" id="nav-info">
+        <span class="tab-icon">👤</span> Account Info
+      </button>
+    </nav>
+  </div>
+
+  <!-- ═══════════ MAIN CONTENT ═══════════ -->
+  <main class="main-content">
+
+    <!-- ────── 1. CREATE ACCOUNT PANEL ────── -->
+    <section class="panel active" id="panel-create">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon indigo">🏦</div>
+          <div>
+            <div class="card-title">Create New Account</div>
+            <div class="card-subtitle">Open a Savings or Current account in seconds</div>
+          </div>
+        </div>
+
+        <!-- Account Type Selector -->
+        <div class="account-type-selector">
+          <div class="account-type-option selected" data-type="savings" id="type-savings" onclick="selectAccountType('savings')">
+            <div class="type-icon">🏠</div>
+            <div class="type-name">Savings Account</div>
+            <div class="type-desc">4% Annual Interest &bull; Min ₹1,000</div>
+          </div>
+          <div class="account-type-option" data-type="current" id="type-current" onclick="selectAccountType('current')">
+            <div class="type-icon">🏢</div>
+            <div class="type-name">Current Account</div>
+            <div class="type-desc">₹10K Overdraft &bull; Min ₹5,000</div>
+          </div>
+        </div>
+
+        <form id="createForm" onsubmit="return handleCreate(event)">
+          <input type="hidden" id="accountType" value="savings">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="10-digit number" maxlength="10" pattern="\d{10}" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="initialDeposit">Initial Deposit (₹)</label>
+              <input type="number" id="initialDeposit" placeholder="Minimum ₹1,000" min="0" step="0.01" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="address">Address</label>
+              <input type="text" id="address" placeholder="Full residential address" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="createBtn">
+            🚀 Create Account
+          </button>
+        </form>
+
+        <div class="result-box" id="createResult"></div>
+      </div>
+    </section>
+
+    <!-- ────── 2. DEPOSIT PANEL ────── -->
+    <section class="panel" id="panel-deposit">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon emerald">💰</div>
+          <div>
+            <div class="card-title">Deposit Money</div>
+            <div class="card-subtitle">Add funds to your account securely</div>
+          </div>
+        </div>
+        <form id="depositForm" onsubmit="return handleDeposit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="depositAccNo">Account Number</label>
+              <input type="text" id="depositAccNo" placeholder="e.g. NDBI001001" required>
+            </div>
+            <div class="form-group">
+              <label for="depositAmount">Amount (₹)</label>
+              <input type="number" id="depositAmount" placeholder="Enter amount" min="0.01" step="0.01" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success btn-full" id="depositBtn">
+            💰 Deposit Funds
+          </button>
+        </form>
+        <div class="result-box" id="depositResult"></div>
+      </div>
+    </section>
+
+    <!-- ────── 3. WITHDRAW PANEL ────── -->
+    <section class="panel" id="panel-withdraw">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon rose">💸</div>
+          <div>
+            <div class="card-title">Withdraw Money</div>
+            <div class="card-subtitle">Withdraw funds with balance validation</div>
+          </div>
+        </div>
+        <form id="withdrawForm" onsubmit="return handleWithdraw(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="withdrawAccNo">Account Number</label>
+              <input type="text" id="withdrawAccNo" placeholder="e.g. NDBI001001" required>
+            </div>
+            <div class="form-group">
+              <label for="withdrawAmount">Amount (₹)</label>
+              <input type="number" id="withdrawAmount" placeholder="Enter amount" min="0.01" step="0.01" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-danger btn-full" id="withdrawBtn">
+            💸 Withdraw Funds
+          </button>
+        </form>
+        <div class="result-box" id="withdrawResult"></div>
+      </div>
+    </section>
+
+    <!-- ────── 4. BALANCE PANEL ────── -->
+    <section class="panel" id="panel-balance">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon cyan">📊</div>
+          <div>
+            <div class="card-title">Check Balance</div>
+            <div class="card-subtitle">View your current account balance</div>
+          </div>
+        </div>
+        <div class="lookup-section">
+          <div class="form-group">
+            <label for="balanceAccNo">Account Number</label>
+            <input type="text" id="balanceAccNo" placeholder="e.g. NDBI001001">
+          </div>
+          <button class="btn btn-primary" onclick="handleBalance()" id="balanceBtn">Check</button>
+        </div>
+        <div id="balanceDisplay"></div>
+      </div>
+    </section>
+
+    <!-- ────── 5. STATEMENT PANEL ────── -->
+    <section class="panel" id="panel-statement">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon amber">📄</div>
+          <div>
+            <div class="card-title">Bank Statement</div>
+            <div class="card-subtitle">View full transaction history</div>
+          </div>
+        </div>
+        <div class="lookup-section">
+          <div class="form-group">
+            <label for="statementAccNo">Account Number</label>
+            <input type="text" id="statementAccNo" placeholder="e.g. NDBI001001">
+          </div>
+          <button class="btn btn-primary" onclick="handleStatement()" id="statementBtn">View Statement</button>
+        </div>
+        <div id="statementDisplay"></div>
+      </div>
+    </section>
+
+    <!-- ────── 6. INTEREST PANEL ────── -->
+    <section class="panel" id="panel-interest">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon purple">📈</div>
+          <div>
+            <div class="card-title">Calculate Interest</div>
+            <div class="card-subtitle">Credit monthly interest to your Savings Account</div>
+          </div>
+        </div>
+        <form id="interestForm" onsubmit="return handleInterest(event)">
+          <div class="form-group">
+            <label for="interestAccNo">Savings Account Number</label>
+            <input type="text" id="interestAccNo" placeholder="e.g. NDBI001001" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="interestBtn" style="margin-top: 1rem;">
+            📈 Calculate & Credit Interest
+          </button>
+        </form>
+        <div class="result-box" id="interestResult"></div>
+      </div>
+    </section>
+
+    <!-- ────── 7. ACCOUNT INFO PANEL ────── -->
+    <section class="panel" id="panel-info">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon indigo">👤</div>
+          <div>
+            <div class="card-title">Account Information</div>
+            <div class="card-subtitle">View detailed account information</div>
+          </div>
+        </div>
+        <div class="lookup-section">
+          <div class="form-group">
+            <label for="infoAccNo">Account Number</label>
+            <input type="text" id="infoAccNo" placeholder="e.g. NDBI001001">
+          </div>
+          <button class="btn btn-primary" onclick="handleInfo()" id="infoBtn">View Info</button>
+        </div>
+        <div id="infoDisplay"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
